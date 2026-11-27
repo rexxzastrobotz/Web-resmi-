@@ -170,7 +170,7 @@
     button.addEventListener('click', () => {
       const order = button.dataset.order || 'Layanan Astrobot';
       const message = `Halo Admin Astrobot, saya tertarik dengan ${order}. Bisa minta informasi selanjutnya?`;
-      window.open(`https://wa.me/6287842203625?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
+      window.AstroContact.send(message, { title: 'Pesan untuk Admin', hint: `Minat: ${order}. Pesan di bawah sudah otomatis disalin, tinggal tempel di chat Telegram atau Instagram admin lalu kirim.` });
     });
   });
 
@@ -198,6 +198,6 @@
     const message = String(data.get('message') || '').trim();
     if (!name || !message) return;
     const text = `Halo Admin Astrobot, saya ${name}.\n\nTopik: ${topic}\nPesan: ${message}`;
-    window.open(`https://wa.me/6287842203625?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    window.AstroContact.send(text, { title: 'Pesan untuk Admin' });
   });
 })();
