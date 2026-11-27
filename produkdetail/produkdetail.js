@@ -1,8 +1,6 @@
 (() => {
   'use strict';
 
-  const OWNER_NUMBER = '6287842203625';
-
   const PACKAGES = {
     '1': { code: 'PAKET 01', title: 'SEWA BOT 15 HARI', duration: 'Aktif 15 hari', price: 6000 },
     '2': { code: 'PAKET 02', title: 'SEWA BOT 30 HARI', duration: 'Aktif 30 hari', price: 12000 },
@@ -259,7 +257,7 @@
       'Halo min, saya ingin pesan paket sewa bot.',
       'Berikut detail data pesanan saya:',
       '',
-      '*PESANAN SEWA BOT ASTROBOT*',
+      'PESANAN SEWA BOT ASTROBOT',
       '',
       `Paket: ${selectedPackage.code}`,
       `Produk: ${selectedPackage.title}`,
@@ -267,7 +265,7 @@
       `Harga Produk: ${rupiah(selectedPackage.price)}`,
       `Total: ${rupiah(total)}`,
       '',
-      '*DATA PEMBELI*',
+      'DATA PEMBELI',
       `Nama: ${buyerName}`,
       `Nomor: ${buyerPhone}`,
       `Link Grup: ${groupLink}`,
@@ -277,11 +275,8 @@
 
     if (ready) ready.hidden = false;
 
-    const url = `https://wa.me/${OWNER_NUMBER}?text=${encodeURIComponent(message)}`;
-    const opened = window.open(url, '_blank', 'noopener');
-
-    if (!opened) {
-      window.location.href = url;
-    }
+    // Telegram / Instagram tidak mendukung teks terisi otomatis seperti wa.me, jadi seluruh data pesanan
+    // disalin dulu lalu pembeli menempelnya di chat admin (lihat /contact.js).
+    window.AstroContact.send(message, { title: 'Kirim Pesanan Sewa', hint: 'Data pesanan sewa sudah otomatis disalin. Buka Telegram atau Instagram Owner, tempel di chat, lalu kirim.' });
   });
 })();
